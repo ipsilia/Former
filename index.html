@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پرسشنامه تعیین محدوده پروژه طراحی وب‌سایت</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Vazirmatn for Persian text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f0f2f5;
+        }
+        /* Custom styles to mimic Google Forms */
+        .form-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background-color: white;
+            border-radius: 8px;
+            border-top: 10px solid #673ab7;
+        }
+        .question-card {
+            padding: 24px;
+            margin: 16px;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            transition: box-shadow 0.3s;
+        }
+        .question-card:focus-within {
+            border-color: #673ab7;
+            box-shadow: 0 0 0 2px #673ab740;
+        }
+        .question-title {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #202124;
+            margin-bottom: 16px;
+        }
+        .required-star {
+            color: #d93025;
+            margin-right: 4px;
+        }
+        .input-text {
+            width: 100%;
+            padding: 8px 12px;
+            border: none;
+            border-bottom: 1px solid #e0e0e0;
+            background-color: #f8f9fa;
+            border-radius: 4px 4px 0 0;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .input-text:focus {
+            outline: none;
+            border-bottom: 2px solid #673ab7;
+            box-shadow: 0 1px 0 0 #673ab7;
+        }
+        .radio-label, .checkbox-label {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            cursor: pointer;
+        }
+        .submit-btn {
+            background-color: #673ab7;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #5e35b1;
+        }
+        #confirmation-message {
+            display: none;
+            padding: 20px;
+            margin: 16px;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+            border-radius: 8px;
+            text-align: center;
+        }
+        /* Custom styles for error messages and modals */
+        #error-message {
+            display: none;
+            padding: 12px;
+            margin-bottom: 16px;
+            background-color: #fdeded;
+            color: #d32f2f;
+            border: 1px solid #f44336;
+            border-radius: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container shadow-lg">
+        <!-- Form Header -->
+        <div class="p-6 border-b border-gray-200">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">پرسشنامه تعیین محدوده پروژه طراحی وب‌سایت</h1>
+            <p class="text-gray-600">Skeptic by Design – Project Discovery & Scoping</p>
+            <p class="mt-4 text-sm text-gray-500">لطفاً با دقت به سؤالات زیر پاسخ دهید تا ما بتوانیم با شناخت دقیق‌تری از نیازهای شما، پیشنهاد شفاف و متناسبی ارائه دهیم.</p>
+        </div>
+
+        <form id="project-form" action="https://formspree.io/f/mnnzzkbk" method="POST">
+            <!-- Section 1: General Information -->
+            <div class="question-card">
+                <h2 class="question-title"><span class="required-star">*</span>۱. اطلاعات کلی</h2>
+                <div class="space-y-6">
+                    <div>
+                        <label for="project_name" class="block text-sm font-medium text-gray-700">عنوان یا نام پروژه</label>
+                        <input type="text" id="project_name" name="project_name" class="input-text mt-1" required>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700">آیا وب‌سایت فعالی دارید؟</p>
+                        <div class="mt-2 space-y-2">
+                            <label class="radio-label">
+                                <input type="radio" name="existing_website" value="no" class="ml-2 accent-purple-700">
+                                <span>خیر، این یک پروژه از صفر است</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="existing_website" value="yes" class="ml-2 accent-purple-700">
+                                <span>بله (لطفاً آدرس را وارد کنید)</span>
+                            </label>
+                            <input type="text" name="website_url" class="input-text mt-1" placeholder="https://example.com">
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700"><span class="required-star">*</span>هدف اصلی شما از این وب‌سایت چیست؟ (می‌توانید چند مورد را انتخاب کنید)</p>
+                        <div class="mt-2 space-y-2">
+                            <label class="checkbox-label"><input type="checkbox" name="goals" value="brand_intro" class="ml-2 accent-purple-700">معرفی برند و ساخت اعتبار</label>
+                            <label class="checkbox-label"><input type="checkbox" name="goals" value="sales" class="ml-2 accent-purple-700">فروش آنلاین (E-commerce)</label>
+                            <label class="checkbox-label"><input type="checkbox" name="goals" value="services" class="ml-2 accent-purple-700">ارائه خدمات و جذب مشتری</label>
+                            <label class="checkbox-label"><input type="checkbox" name="goals" value="portfolio" class="ml-2 accent-purple-700">نمونه‌کارها / رزومه</label>
+                            <label class="checkbox-label"><input type="checkbox" name="goals" value="other" class="ml-2 accent-purple-700">سایر (لطفاً توضیح دهید)</label>
+                            <input type="text" name="goals_other" class="input-text mt-1" placeholder="توضیحات بیشتر...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Visual Identity -->
+            <div class="question-card">
+                <h2 class="question-title">۲. هویت بصری و برندینگ</h2>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-sm font-medium text-gray-700">آیا لوگو و هویت بصری مشخصی دارید؟</p>
+                        <div class="mt-2 space-y-2">
+                            <label class="radio-label"><input type="radio" name="logo_status" value="yes" class="ml-2 accent-purple-700">بله، لوگو و راهنمای برند دارم.</label>
+                            <label class="radio-label"><input type="radio" name="logo_status" value="no" class="ml-2 accent-purple-700">خیر، نیاز به طراحی دارم.</label>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700">به کدام یک از موارد زیر نیاز دارید؟</p>
+                        <div class="mt-2 space-y-2">
+                            <label class="checkbox-label"><input type="checkbox" name="branding_needs" value="logo" class="ml-2 accent-purple-700">طراحی لوگو</label>
+                            <label class="checkbox-label"><input type="checkbox" name="branding_needs" value="kit" class="ml-2 accent-purple-700">کیت کامل برندینگ (رنگ‌ها، فونت‌ها، دستورالعمل‌ها)</label>
+                            <label class="checkbox-label"><input type="checkbox" name="branding_needs" value="messaging" class="ml-2 accent-purple-700">تعریف لحن و پیام برند</label>
+                            <label class="checkbox-label"><input type="checkbox" name="branding_needs" value="ux_flow" class="ml-2 accent-purple-700">طراحی User Flow / تجربه کاربری اولیه</label>
+                            <label class="checkbox-label"><input type="checkbox" name="branding_needs" value="wireframe" class="ml-2 accent-purple-700">وایرفریم صفحات کلیدی</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Structure & Type -->
+            <div class="question-card">
+                <h2 class="question-title">۳. ساختار و نوع وب‌سایت</h2>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-sm font-medium text-gray-700">نوع وب‌سایت مدنظر شما چیست؟</p>
+                         <div class="mt-2 space-y-2">
+                            <label class="radio-label"><input type="radio" name="website_type" value="static" class="ml-2 accent-purple-700">استاتیک (ثابت، بدون نیاز به مدیریت محتوا)</label>
+                            <label class="radio-label"><input type="radio" name="website_type" value="dynamic" class="ml-2 accent-purple-700">داینامیک / CMS (قابل ویرایش توسط شما)</label>
+                            <label class="radio-label"><input type="radio" name="website_type" value="ecommerce" class="ml-2 accent-purple-700">فروشگاهی (E-commerce)</label>
+                            <label class="radio-label"><input type="radio" name="website_type" value="multilingual" class="ml-2 accent-purple-700">چندزبانه</label>
+                        </div>
+                    </div>
+                     <div>
+                        <p class="text-sm font-medium text-gray-700">تعداد تقریبی صفحات یا بخش‌ها چقدر است؟</p>
+                         <div class="mt-2 space-y-2">
+                            <label class="radio-label"><input type="radio" name="page_count" value="<5" class="ml-2 accent-purple-700">کمتر از ۵ صفحه</label>
+                            <label class="radio-label"><input type="radio" name="page_count" value="5-10" class="ml-2 accent-purple-700">۵ تا ۱۰ صفحه</label>
+                            <label class="radio-label"><input type="radio" name="page_count" value=">10" class="ml-2 accent-purple-700">بیش از ۱۰ صفحه</label>
+                            <label class="radio-label"><input type="radio" name="page_count" value="tbd" class="ml-2 accent-purple-700">هنوز مشخص نیست</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: UI/UX Design -->
+            <div class="question-card">
+                <h2 class="question-title">۴. طراحی رابط کاربری (UI/UX)</h2>
+                 <div class="space-y-6">
+                    <div>
+                        <p class="text-sm font-medium text-gray-700">ترجیح شما برای طراحی بصری چیست؟</p>
+                        <div class="mt-2 space-y-2">
+                            <label class="radio-label"><input type="radio" name="ui_preference" value="custom" class="ml-2 accent-purple-700">طراحی اختصاصی (UI/UX از صفر)</label>
+                            <label class="radio-label"><input type="radio" name="ui_preference" value="template" class="ml-2 accent-purple-700">استفاده از قالب آماده و سفارشی‌سازی آن</label>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700">کدام ویژگی‌های طراحی برای شما اهمیت دارد؟</p>
+                         <div class="mt-2 space-y-2">
+                            <label class="checkbox-label"><input type="checkbox" name="design_features" value="responsive" class="ml-2 accent-purple-700">طراحی کاملاً ریسپانسیو (برای موبایل، تبلت و دسکتاپ)</label>
+                            <label class="checkbox-label"><input type="checkbox" name="design_features" value="animations" class="ml-2 accent-purple-700">انیمیشن‌ها و ترنزیشن‌های تعاملی</label>
+                            <label class="checkbox-label"><input type="checkbox" name="design_features" value="microinteractions" class="ml-2 accent-purple-700">طراحی Micro-interaction (مثل افکت‌های هاور)</label>
+                            <label class="checkbox-label"><input type="checkbox" name="design_features" value="dark_mode" class="ml-2 accent-purple-700">حالت تاریک/روشن (Dark/Light Mode)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Content & SEO -->
+            <div class="question-card">
+                 <h2 class="question-title">۵. محتوا و سئو (SEO)</h2>
+                 <div class="space-y-6">
+                    <div>
+                        <p class="text-sm font-medium text-gray-700">وضعیت محتوای شما (متن، عکس و...) چگونه است؟</p>
+                        <div class="mt-2 space-y-2">
+                            <label class="radio-label"><input type="radio" name="content_status" value="ready" class="ml-2 accent-purple-700">محتوای کامل آماده است</label>
+                            <label class="radio-label"><input type="radio" name="content_status" value="partial" class="ml-2 accent-purple-700">بخشی از محتوا آماده است و به کمک نیاز دارم</label>
+                            <label class="radio-label"><input type="radio" name="content_status" value="needed" class="ml-2 accent-purple-700">نیاز به تولید محتوای کامل (متن‌نویسی و...) دارم</label>
+                        </div>
+                    </div>
+                     <div>
+                        <p class="text-sm font-medium text-gray-700">آیا بهینه‌سازی برای موتورهای جستجو (SEO) مدنظر شماست؟</p>
+                        <div class="mt-2 space-y-2">
+                            <label class="radio-label"><input type="radio" name="seo_needs" value="full" class="ml-2 accent-purple-700">بله، سئو فنی و محتوایی کامل</label>
+                            <label class="radio-label"><input type="radio" name="seo_needs" value="basic" class="ml-2 accent-purple-700">فقط بهینه‌سازی پایه فنی</label>
+                            <label class="radio-label"><input type="radio" name="seo_needs" value="no" class="ml-2 accent-purple-700">خیر، در حال حاضر نیازی نیست</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 6: Technical -->
+            <div class="question-card">
+                <h2 class="question-title">۶. الزامات فنی</h2>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-sm font-medium text-gray-700">به کدام موارد فنی نیاز دارید؟</p>
+                        <div class="mt-2 space-y-2">
+                            <label class="checkbox-label"><input type="checkbox" name="tech_reqs" value="speed" class="ml-2 accent-purple-700">بهینه‌سازی سرعت بارگذاری سایت</label>
+                            <label class="checkbox-label"><input type="checkbox" name="tech_reqs" value="security" class="ml-2 accent-purple-700">امنیت بالا (SSL، ضد اسپم، کپچا)</label>
+                            <label class="checkbox-label"><input type="checkbox" name="tech_reqs" value="integration" class="ml-2 accent-purple-700">اتصال به سرویس‌های خارجی (ایمیل، CRM و...)</label>
+                            <label class="checkbox-label"><input type="checkbox" name="tech_reqs" value="analytics" class="ml-2 accent-purple-700">اتصال به ابزارهای آمارگیری (مثل Google Analytics)</label>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700">آیا ترجیحی برای تکنولوژی یا پلتفرم دارید؟</p>
+                        <div class="mt-2 space-y-2">
+                            <label class="radio-label"><input type="radio" name="platform" value="wordpress" class="ml-2 accent-purple-700">وردپرس (WordPress)</label>
+                            <label class="radio-label"><input type="radio" name="platform" value="webflow" class="ml-2 accent-purple-700">وب‌فلو (Webflow)</label>
+                            <label class="radio-label"><input type="radio" name="platform" value="custom" class="ml-2 accent-purple-700">طراحی اختصاصی (کدنویسی)</label>
+                            <label class="radio-label"><input type="radio" name="platform" value="no_preference" class="ml-2 accent-purple-700">مهم نیست، پیشنهاد شما را بررسی می‌کنم</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 7: Timeline & Budget -->
+            <div class="question-card">
+                <h2 class="question-title">۷. زمان‌بندی و بودجه</h2>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-sm font-medium text-gray-700">بازه زمانی مورد انتظار برای تحویل پروژه:</p>
+                        <div class="mt-2 space-y-2">
+                            <label class="radio-label"><input type="radio" name="timeline" value="<1m" class="ml-2 accent-purple-700">کمتر از ۱ ماه</label>
+                            <label class="radio-label"><input type="radio" name="timeline" value="1-2m" class="ml-2 accent-purple-700">۱ تا ۲ ماه</label>
+                            <label class="radio-label"><input type="radio" name="timeline" value="2-3m" class="ml-2 accent-purple-700">۲ تا ۳ ماه</label>
+                            <label class="radio-label"><input type="radio" name="timeline" value="flexible" class="ml-2 accent-purple-700">انعطاف‌پذیر / مشخص نیست</label>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700">بودجه تخمینی شما برای این پروژه (به تومان):</p>
+                        <div class="mt-2 space-y-2">
+                            <label class="radio-label"><input type="radio" name="budget" value="<15" class="ml-2 accent-purple-700">کمتر از ۱۵ میلیون</label>
+                            <label class="radio-label"><input type="radio" name="budget" value="15-30" class="ml-2 accent-purple-700">۱۵ تا ۳۰ میلیون</label>
+                            <label class="radio-label"><input type="radio" name="budget" value="30-60" class="ml-2 accent-purple-700">۳۰ تا ۶۰ میلیون</label>
+                            <label class="radio-label"><input type="radio" name="budget" value=">60" class="ml-2 accent-purple-700">بالاتر از ۶۰ میلیون</label>
+                            <label class="radio-label"><input type="radio" name="budget" value="proposal" class="ml-2 accent-purple-700">مایل به دریافت پیشنهاد هستم</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 8: Final Details -->
+            <div class="question-card">
+                <h2 class="question-title">۸. موارد تکمیلی</h2>
+                <div class="space-y-6">
+                    <div>
+                        <label for="inspiration" class="block text-sm font-medium text-gray-700">وب‌سایت‌هایی که از آن‌ها الهام گرفته‌اید یا دوست دارید (لطفاً آدرس وارد کنید):</label>
+                        <textarea id="inspiration" name="inspiration" rows="3" class="input-text mt-1 w-full !border !border-gray-300 rounded-md" placeholder="مثال: https://apple.com"></textarea>
+                    </div>
+                     <div>
+                        <label for="custom_needs" class="block text-sm font-medium text-gray-700">نکات خاص یا نیازهای سفارشی دیگری دارید؟</label>
+                        <textarea id="custom_needs" name="custom_needs" rows="3" class="input-text mt-1 w-full !border !border-gray-300 rounded-md"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submission -->
+            <div class="p-6 flex flex-col items-center">
+                <div id="error-message"></div>
+                <button type="submit" class="submit-btn">ارسال پاسخ‌ها</button>
+            </div>
+        </form>
+        
+        <!-- Confirmation Message -->
+        <div id="confirmation-message">
+            <h3 class="font-bold text-lg">با تشکر از شما!</h3>
+            <p class="mt-2">پاسخ‌های شما با موفقیت دریافت شد. تیم ما به‌زودی دامنه پروژه را بررسی و با شما تماس خواهد گرفت.</p>
+        </div>
+    </div>
+
+    <script>
+        // This script sends form data to Formspree using AJAX
+        // It prevents the default page reload and shows a custom success/error message.
+        const form = document.getElementById('project-form');
+        const confirmationMessage = document.getElementById('confirmation-message');
+        const errorMessage = document.getElementById('error-message');
+
+        async function handleSubmit(event) {
+            event.preventDefault();
+
+            // Basic validation check
+            const projectName = document.getElementById('project_name').value;
+            if (projectName.trim() === '') {
+                errorMessage.textContent = 'لطفاً نام پروژه را وارد کنید.';
+                errorMessage.style.display = 'block';
+                document.getElementById('project_name').focus();
+                return;
+            }
+
+            const data = new FormData(event.target);
+            try {
+                const response = await fetch(event.target.action, {
+                    method: form.method,
+                    body: data,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                errorMessage.style.display = 'none'; // Hide error on new attempt
+
+                if (response.ok) {
+                    form.style.display = 'none';
+                    confirmationMessage.style.display = 'block';
+                    window.scrollTo(0, 0);
+                    form.reset();
+                } else {
+                    const responseData = await response.json();
+                    if (Object.hasOwn(responseData, 'errors')) {
+                        const errorText = responseData.errors.map(error => error.message).join(", ");
+                        errorMessage.textContent = `خطا: ${errorText}`;
+                    } else {
+                        errorMessage.textContent = 'مشکلی در ارسال فرم وجود داشت. لطفاً دوباره تلاش کنید.';
+                    }
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                errorMessage.textContent = 'مشکلی در ارسال فرم وجود داشت. لطفاً دوباره تلاش کنید.';
+                errorMessage.style.display = 'block';
+            }
+        }
+        form.addEventListener("submit", handleSubmit);
+    </script>
+
+</body>
+</html>
